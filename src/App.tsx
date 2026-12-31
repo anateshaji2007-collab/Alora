@@ -24,10 +24,10 @@ export default function App() {
     <StoreProvider>
       <HashRouter>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#222222]">
+        <div className="min-h-screen flex flex-col bg-[#F5F7F4] text-[#1B2420]">
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#5B2A45] focus:text-[#FAF7F2] focus:text-sm"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#1E4A3E] focus:text-[#F5F7F4] focus:text-sm"
           >
             Skip to main content
           </a>

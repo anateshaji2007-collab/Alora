@@ -25,13 +25,13 @@ export default function DressImage({
   if (hasError || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#EFE7D6] text-[#5B2A45] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#E3DDD1] text-[#1E4A3E] p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Sparkles className="w-6 h-6 stroke-[1.5] mb-3 text-[#B8975A]" aria-hidden="true" />
+        <Sparkles className="w-6 h-6 stroke-[1.5] mb-3 text-[#A88255]" aria-hidden="true" />
         <span className="font-serif text-base tracking-wide">Alora</span>
-        <span className="text-xs text-[#222222]/60 mt-1 line-clamp-2 max-w-[180px]">{alt}</span>
+        <span className="text-xs text-[#1B2420]/60 mt-1 line-clamp-2 max-w-[180px]">{alt}</span>
       </div>
     );
   }

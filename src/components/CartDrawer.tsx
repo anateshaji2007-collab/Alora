@@ -42,18 +42,18 @@ export default function CartDrawer() {
         type="button"
         aria-label="Close shopping bag"
         onClick={() => setCartDrawerOpen(false)}
-        className="absolute inset-0 bg-[#222222]/40 transition-opacity cursor-pointer"
+        className="absolute inset-0 bg-[#1B2420]/40 transition-opacity cursor-pointer"
       />
 
       {/* Drawer Panel */}
-      <aside className="relative z-10 w-full max-w-md bg-[#FAF7F2] h-full flex flex-col border-l border-[#222222]/15">
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#222222]/10">
-          <h2 className="font-serif text-xl text-[#222222]">Your Bag</h2>
+      <aside className="relative z-10 w-full max-w-md bg-[#F5F7F4] h-full flex flex-col border-l border-[#1B2420]/15">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#1B2420]/10">
+          <h2 className="font-serif text-xl text-[#1B2420]">Your Bag</h2>
           <button
             type="button"
             onClick={() => setCartDrawerOpen(false)}
             aria-label="Close bag drawer"
-            className="w-9 h-9 flex items-center justify-center text-[#222222]/70 hover:text-[#222222] transition-colors cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center text-[#1B2420]/70 hover:text-[#1B2420] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -61,15 +61,15 @@ export default function CartDrawer() {
 
         {/* Free shipping indicator */}
         {cart.length > 0 && (
-          <div className="px-6 py-3.5 bg-[#F2ECE1] border-b border-[#222222]/10">
-            <p className="text-xs text-[#222222]/80">
+          <div className="px-6 py-3.5 bg-[#E8ECE6] border-b border-[#1B2420]/10">
+            <p className="text-xs text-[#1B2420]/80">
               {remainingForFreeShipping === 0
                 ? 'Your order qualifies for complimentary home delivery.'
                 : `Add ${formatINR(remainingForFreeShipping)} more for complimentary home delivery.`}
             </p>
-            <div className="mt-2 h-1 bg-[#222222]/10 overflow-hidden">
+            <div className="mt-2 h-1 bg-[#1B2420]/10 overflow-hidden">
               <div
-                className="h-full bg-[#B8975A] transition-all duration-300"
+                className="h-full bg-[#A88255] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -80,21 +80,21 @@ export default function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {cart.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <ShoppingBag className="w-10 h-10 text-[#B8975A] stroke-[1.3] mb-4" aria-hidden="true" />
-              <p className="font-serif text-xl text-[#222222]">Your bag is empty</p>
-              <p className="text-sm text-[#222222]/65 mt-2 max-w-xs">
+              <ShoppingBag className="w-10 h-10 text-[#A88255] stroke-[1.3] mb-4" aria-hidden="true" />
+              <p className="font-serif text-xl text-[#1B2420]">Your bag is empty</p>
+              <p className="text-sm text-[#1B2420]/65 mt-2 max-w-xs">
                 Explore our seasonal dresses crafted for calm, effortless dressing.
               </p>
               <Link
                 to="/shop"
                 onClick={() => setCartDrawerOpen(false)}
-                className="mt-6 px-6 py-3 bg-[#5B2A45] text-[#FAF7F2] text-sm font-medium hover:bg-[#451F34] transition-colors"
+                className="mt-6 px-6 py-3 bg-[#1E4A3E] text-[#F5F7F4] text-sm font-medium hover:bg-[#15362D] transition-colors"
               >
                 Explore Collection
               </Link>
             </div>
           ) : (
-            <ul className="divide-y divide-[#222222]/10">
+            <ul className="divide-y divide-[#1B2420]/10">
               {cart.map((item) => {
                 const product = getProductById(item.productId);
                 if (!product) return null;
@@ -103,7 +103,7 @@ export default function CartDrawer() {
                     <Link
                       to={`/product/${product.slug}`}
                       onClick={() => setCartDrawerOpen(false)}
-                      className="w-20 aspect-[3/4] bg-[#F2ECE1] shrink-0 overflow-hidden"
+                      className="w-20 aspect-[3/4] bg-[#E8ECE6] shrink-0 overflow-hidden"
                     >
                       <DressImage
                         src={product.images[0].src}
@@ -118,7 +118,7 @@ export default function CartDrawer() {
                         <Link
                           to={`/product/${product.slug}`}
                           onClick={() => setCartDrawerOpen(false)}
-                          className="font-serif text-base text-[#222222] hover:text-[#5B2A45] leading-snug"
+                          className="font-serif text-base text-[#1B2420] hover:text-[#1E4A3E] leading-snug"
                         >
                           {product.name}
                         </Link>
@@ -126,25 +126,25 @@ export default function CartDrawer() {
                           type="button"
                           onClick={() => removeFromCart(item.productId, item.size)}
                           aria-label={`Remove ${product.name}`}
-                          className="p-1 text-[#222222]/45 hover:text-[#5B2A45] transition-colors cursor-pointer"
+                          className="p-1 text-[#1B2420]/45 hover:text-[#1E4A3E] transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
 
-                      <p className="text-xs text-[#222222]/60 mt-1">
+                      <p className="text-xs text-[#1B2420]/60 mt-1">
                         Size {item.size} · {product.color}
                       </p>
 
                       <div className="mt-auto pt-3 flex items-center justify-between">
-                        <div className="flex items-center border border-[#222222]/20">
+                        <div className="flex items-center border border-[#1B2420]/20">
                           <button
                             type="button"
                             onClick={() =>
                               updateCartQuantity(item.productId, item.size, item.quantity - 1)
                             }
                             aria-label={`Decrease quantity of ${product.name}`}
-                            className="w-8 h-8 flex items-center justify-center text-[#222222] hover:bg-[#F2ECE1] cursor-pointer"
+                            className="w-8 h-8 flex items-center justify-center text-[#1B2420] hover:bg-[#E8ECE6] cursor-pointer"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
@@ -157,13 +157,13 @@ export default function CartDrawer() {
                               updateCartQuantity(item.productId, item.size, item.quantity + 1)
                             }
                             aria-label={`Increase quantity of ${product.name}`}
-                            className="w-8 h-8 flex items-center justify-center text-[#222222] hover:bg-[#F2ECE1] cursor-pointer"
+                            className="w-8 h-8 flex items-center justify-center text-[#1B2420] hover:bg-[#E8ECE6] cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
                         </div>
 
-                        <span className="text-sm font-medium tabular-nums text-[#222222]">
+                        <span className="text-sm font-medium tabular-nums text-[#1B2420]">
                           {formatINR(product.price * item.quantity)}
                         </span>
                       </div>
@@ -177,25 +177,25 @@ export default function CartDrawer() {
 
         {/* Footer Actions */}
         {cart.length > 0 && (
-          <div className="border-t border-[#222222]/10 px-6 py-5 bg-[#FAF7F2] space-y-3">
+          <div className="border-t border-[#1B2420]/10 px-6 py-5 bg-[#F5F7F4] space-y-3">
             <div className="space-y-1.5 text-sm">
-              <div className="flex justify-between text-[#222222]/70">
+              <div className="flex justify-between text-[#1B2420]/70">
                 <span>Subtotal</span>
                 <span className="tabular-nums">{formatINR(subtotal)}</span>
               </div>
               {discountAmount > 0 && (
-                <div className="flex justify-between text-[#5B2A45]">
+                <div className="flex justify-between text-[#1E4A3E]">
                   <span>Coupon Discount</span>
                   <span className="tabular-nums">−{formatINR(discountAmount)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-[#222222]/70">
+              <div className="flex justify-between text-[#1B2420]/70">
                 <span>Home Delivery</span>
                 <span className="tabular-nums">
                   {shippingFee === 0 ? 'Complimentary' : formatINR(shippingFee)}
                 </span>
               </div>
-              <div className="flex justify-between pt-2 border-t border-[#222222]/10 font-medium text-[#222222]">
+              <div className="flex justify-between pt-2 border-t border-[#1B2420]/10 font-medium text-[#1B2420]">
                 <span>Estimated Total</span>
                 <span className="tabular-nums">{formatINR(grandTotal)}</span>
               </div>
@@ -205,14 +205,14 @@ export default function CartDrawer() {
               <Link
                 to="/cart"
                 onClick={() => setCartDrawerOpen(false)}
-                className="py-3 px-4 border border-[#222222]/25 text-center text-sm font-medium text-[#222222] hover:border-[#5B2A45] hover:text-[#5B2A45] transition-colors"
+                className="py-3 px-4 border border-[#1B2420]/25 text-center text-sm font-medium text-[#1B2420] hover:border-[#1E4A3E] hover:text-[#1E4A3E] transition-colors"
               >
                 View Bag
               </Link>
               <Link
                 to="/checkout"
                 onClick={() => setCartDrawerOpen(false)}
-                className="py-3 px-4 bg-[#5B2A45] text-center text-sm font-medium text-[#FAF7F2] hover:bg-[#451F34] transition-colors"
+                className="py-3 px-4 bg-[#1E4A3E] text-center text-sm font-medium text-[#F5F7F4] hover:bg-[#15362D] transition-colors"
               >
                 Checkout
               </Link>

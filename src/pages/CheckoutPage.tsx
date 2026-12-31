@@ -114,45 +114,45 @@ export default function CheckoutPage() {
   if (confirmedOrder) {
     return (
       <div className="page-enter max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <div className="bg-[#FAF7F2] border border-[#222222]/15 p-8 sm:p-12 text-center">
+        <div className="bg-[#F5F7F4] border border-[#1B2420]/15 p-8 sm:p-12 text-center">
           <CheckCircle2
-            className="w-12 h-12 text-[#5B2A45] stroke-[1.5] mx-auto mb-5"
+            className="w-12 h-12 text-[#1E4A3E] stroke-[1.5] mx-auto mb-5"
             aria-hidden="true"
           />
-          <p className="text-xs uppercase tracking-[0.14em] text-[#B8975A] font-medium">
+          <p className="text-xs uppercase tracking-[0.14em] text-[#A88255] font-medium">
             Demo Order Confirmed
           </p>
-          <h1 className="mt-2 font-serif text-3xl sm:text-4xl text-[#222222]">
+          <h1 className="mt-2 font-serif text-3xl sm:text-4xl text-[#1B2420]">
             Thank you, {confirmedOrder.address.fullName}
           </h1>
-          <p className="mt-3 text-sm text-[#222222]/75 max-w-md mx-auto leading-relaxed">
+          <p className="mt-3 text-sm text-[#1B2420]/75 max-w-md mx-auto leading-relaxed">
             Your simulated Cash on Delivery order has been saved locally in your browser.
             No payment was charged.
           </p>
 
-          <div className="mt-8 py-5 border-y border-[#222222]/10 grid grid-cols-1 sm:grid-cols-3 gap-5 text-left text-sm">
+          <div className="mt-8 py-5 border-y border-[#1B2420]/10 grid grid-cols-1 sm:grid-cols-3 gap-5 text-left text-sm">
             <div>
-              <p className="text-xs text-[#222222]/55 uppercase tracking-[0.08em]">Order ID</p>
-              <p className="mt-1 font-medium text-[#5B2A45] tabular-nums">{confirmedOrder.id}</p>
+              <p className="text-xs text-[#1B2420]/55 uppercase tracking-[0.08em]">Order ID</p>
+              <p className="mt-1 font-medium text-[#1E4A3E] tabular-nums">{confirmedOrder.id}</p>
             </div>
             <div>
-              <p className="text-xs text-[#222222]/55 uppercase tracking-[0.08em]">
+              <p className="text-xs text-[#1B2420]/55 uppercase tracking-[0.08em]">
                 Estimated Delivery
               </p>
-              <p className="mt-1 text-[#222222]">{confirmedOrder.estimatedDelivery}</p>
+              <p className="mt-1 text-[#1B2420]">{confirmedOrder.estimatedDelivery}</p>
             </div>
             <div>
-              <p className="text-xs text-[#222222]/55 uppercase tracking-[0.08em]">
+              <p className="text-xs text-[#1B2420]/55 uppercase tracking-[0.08em]">
                 Cash on Delivery Total
               </p>
-              <p className="mt-1 font-medium text-[#222222] tabular-nums">
+              <p className="mt-1 font-medium text-[#1B2420] tabular-nums">
                 {formatINR(confirmedOrder.total)}
               </p>
             </div>
           </div>
 
-          <div className="mt-6 text-left text-sm text-[#222222]/80 space-y-1.5">
-            <p className="font-medium text-[#222222]">Delivery Address</p>
+          <div className="mt-6 text-left text-sm text-[#1B2420]/80 space-y-1.5">
+            <p className="font-medium text-[#1B2420]">Delivery Address</p>
             <p>
               {confirmedOrder.address.addressLine1}
               {confirmedOrder.address.addressLine2 ? `, ${confirmedOrder.address.addressLine2}` : ''}
@@ -161,7 +161,7 @@ export default function CheckoutPage() {
               {confirmedOrder.address.city}, {confirmedOrder.address.state} —{' '}
               {confirmedOrder.address.pinCode}
             </p>
-            <p className="text-xs text-[#222222]/60 pt-1">
+            <p className="text-xs text-[#1B2420]/60 pt-1">
               Slot: {confirmedOrder.deliverySlot} · Phone: +91 {confirmedOrder.address.phone}
             </p>
           </div>
@@ -169,14 +169,14 @@ export default function CheckoutPage() {
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               to={`/track-order?id=${encodeURIComponent(confirmedOrder.id)}`}
-              className="w-full sm:w-auto px-7 py-3.5 bg-[#5B2A45] text-[#FAF7F2] hover:bg-[#451F34] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full sm:w-auto px-7 py-3.5 bg-[#1E4A3E] text-[#F5F7F4] hover:bg-[#15362D] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
             >
               <span>Track Order Status</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               to="/shop"
-              className="w-full sm:w-auto px-7 py-3.5 border border-[#222222]/25 text-[#222222] hover:border-[#5B2A45] hover:text-[#5B2A45] text-sm font-medium transition-colors"
+              className="w-full sm:w-auto px-7 py-3.5 border border-[#1B2420]/25 text-[#1B2420] hover:border-[#1E4A3E] hover:text-[#1E4A3E] text-sm font-medium transition-colors"
             >
               Continue Shopping
             </Link>
@@ -190,13 +190,13 @@ export default function CheckoutPage() {
   if (cart.length === 0) {
     return (
       <div className="page-enter max-w-2xl mx-auto px-4 py-24 text-center">
-        <h1 className="font-serif text-3xl text-[#222222]">Nothing to check out yet</h1>
-        <p className="text-sm text-[#222222]/65 mt-3">
+        <h1 className="font-serif text-3xl text-[#1B2420]">Nothing to check out yet</h1>
+        <p className="text-sm text-[#1B2420]/65 mt-3">
           Add a dress to your shopping bag before proceeding to delivery details.
         </p>
         <Link
           to="/shop"
-          className="inline-block mt-6 px-7 py-3 bg-[#5B2A45] text-[#FAF7F2] text-sm font-medium hover:bg-[#451F34] transition-colors"
+          className="inline-block mt-6 px-7 py-3 bg-[#1E4A3E] text-[#F5F7F4] text-sm font-medium hover:bg-[#15362D] transition-colors"
         >
           Explore Dresses
         </Link>
@@ -207,8 +207,8 @@ export default function CheckoutPage() {
   return (
     <div className="page-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       {/* Demo Store Notice */}
-      <div className="mb-8 px-4 py-3.5 bg-[#EFE7D6] border border-[#B8975A]/45 flex items-start gap-3 text-sm text-[#222222]">
-        <Info className="w-4 h-4 text-[#5B2A45] shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="mb-8 px-4 py-3.5 bg-[#E3DDD1] border border-[#A88255]/45 flex items-start gap-3 text-sm text-[#1B2420]">
+        <Info className="w-4 h-4 text-[#1E4A3E] shrink-0 mt-0.5" aria-hidden="true" />
         <p>
           <strong className="font-medium">Demo Store Notice:</strong> This is a demonstration
           boutique storefront. Orders are saved locally in your browser via simulated Cash on
@@ -216,11 +216,11 @@ export default function CheckoutPage() {
         </p>
       </div>
 
-      <div className="pb-6 border-b border-[#222222]/10">
-        <p className="text-xs tracking-[0.14em] uppercase text-[#B8975A] font-medium">
+      <div className="pb-6 border-b border-[#1B2420]/10">
+        <p className="text-xs tracking-[0.14em] uppercase text-[#A88255] font-medium">
           Home Delivery
         </p>
-        <h1 className="mt-2 font-serif text-3xl sm:text-4xl text-[#222222]">Checkout</h1>
+        <h1 className="mt-2 font-serif text-3xl sm:text-4xl text-[#1B2420]">Checkout</h1>
       </div>
 
       <form
@@ -232,11 +232,11 @@ export default function CheckoutPage() {
         <div className="lg:col-span-7 space-y-10">
           {/* 1. Delivery Address */}
           <section className="space-y-5">
-            <h2 className="font-serif text-2xl text-[#222222]">1. Delivery Address</h2>
+            <h2 className="font-serif text-2xl text-[#1B2420]">1. Delivery Address</h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
-                <label htmlFor="fullName" className="block text-xs font-medium text-[#222222]/80 mb-1.5">
+                <label htmlFor="fullName" className="block text-xs font-medium text-[#1B2420]/80 mb-1.5">
                   Full Name *
                 </label>
                 <input
@@ -245,7 +245,7 @@ export default function CheckoutPage() {
                   autoComplete="name"
                   value={address.fullName}
                   onChange={(e) => handleChange('fullName', e.target.value)}
-                  className="w-full bg-white/80 border border-[#222222]/20 px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#5B2A45] focus:outline-none"
+                  className="w-full bg-white/80 border border-[#1B2420]/20 px-3.5 py-2.5 text-sm text-[#1B2420] focus:border-[#1E4A3E] focus:outline-none"
                 />
                 {errors.fullName && (
                   <p className="mt-1 text-xs text-[#8C2D2D]" role="alert">{errors.fullName}</p>
@@ -253,7 +253,7 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label htmlFor="phone" className="block text-xs font-medium text-[#222222]/80 mb-1.5">
+                <label htmlFor="phone" className="block text-xs font-medium text-[#1B2420]/80 mb-1.5">
                   Mobile Number (10 digits) *
                 </label>
                 <input
@@ -265,7 +265,7 @@ export default function CheckoutPage() {
                   value={address.phone}
                   onChange={(e) => handleChange('phone', e.target.value.replace(/\D/g, ''))}
                   placeholder="9876543210"
-                  className="w-full bg-white/80 border border-[#222222]/20 px-3.5 py-2.5 text-sm text-[#222222] tabular-nums focus:border-[#5B2A45] focus:outline-none"
+                  className="w-full bg-white/80 border border-[#1B2420]/20 px-3.5 py-2.5 text-sm text-[#1B2420] tabular-nums focus:border-[#1E4A3E] focus:outline-none"
                 />
                 {errors.phone && (
                   <p className="mt-1 text-xs text-[#8C2D2D]" role="alert">{errors.phone}</p>
@@ -273,7 +273,7 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-xs font-medium text-[#222222]/80 mb-1.5">
+                <label htmlFor="email" className="block text-xs font-medium text-[#1B2420]/80 mb-1.5">
                   Email Address *
                 </label>
                 <input
@@ -283,7 +283,7 @@ export default function CheckoutPage() {
                   value={address.email}
                   onChange={(e) => handleChange('email', e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full bg-white/80 border border-[#222222]/20 px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#5B2A45] focus:outline-none"
+                  className="w-full bg-white/80 border border-[#1B2420]/20 px-3.5 py-2.5 text-sm text-[#1B2420] focus:border-[#1E4A3E] focus:outline-none"
                 />
                 {errors.email && (
                   <p className="mt-1 text-xs text-[#8C2D2D]" role="alert">{errors.email}</p>
@@ -291,7 +291,7 @@ export default function CheckoutPage() {
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="addressLine1" className="block text-xs font-medium text-[#222222]/80 mb-1.5">
+                <label htmlFor="addressLine1" className="block text-xs font-medium text-[#1B2420]/80 mb-1.5">
                   Flat / House No., Building, Street *
                 </label>
                 <input
@@ -300,7 +300,7 @@ export default function CheckoutPage() {
                   autoComplete="address-line1"
                   value={address.addressLine1}
                   onChange={(e) => handleChange('addressLine1', e.target.value)}
-                  className="w-full bg-white/80 border border-[#222222]/20 px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#5B2A45] focus:outline-none"
+                  className="w-full bg-white/80 border border-[#1B2420]/20 px-3.5 py-2.5 text-sm text-[#1B2420] focus:border-[#1E4A3E] focus:outline-none"
                 />
                 {errors.addressLine1 && (
                   <p className="mt-1 text-xs text-[#8C2D2D]" role="alert">{errors.addressLine1}</p>
@@ -308,7 +308,7 @@ export default function CheckoutPage() {
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="addressLine2" className="block text-xs font-medium text-[#222222]/80 mb-1.5">
+                <label htmlFor="addressLine2" className="block text-xs font-medium text-[#1B2420]/80 mb-1.5">
                   Area / Landmark (Optional)
                 </label>
                 <input
@@ -317,12 +317,12 @@ export default function CheckoutPage() {
                   autoComplete="address-line2"
                   value={address.addressLine2}
                   onChange={(e) => handleChange('addressLine2', e.target.value)}
-                  className="w-full bg-white/80 border border-[#222222]/20 px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#5B2A45] focus:outline-none"
+                  className="w-full bg-white/80 border border-[#1B2420]/20 px-3.5 py-2.5 text-sm text-[#1B2420] focus:border-[#1E4A3E] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="city" className="block text-xs font-medium text-[#222222]/80 mb-1.5">
+                <label htmlFor="city" className="block text-xs font-medium text-[#1B2420]/80 mb-1.5">
                   City *
                 </label>
                 <input
@@ -331,7 +331,7 @@ export default function CheckoutPage() {
                   autoComplete="address-level2"
                   value={address.city}
                   onChange={(e) => handleChange('city', e.target.value)}
-                  className="w-full bg-white/80 border border-[#222222]/20 px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#5B2A45] focus:outline-none"
+                  className="w-full bg-white/80 border border-[#1B2420]/20 px-3.5 py-2.5 text-sm text-[#1B2420] focus:border-[#1E4A3E] focus:outline-none"
                 />
                 {errors.city && (
                   <p className="mt-1 text-xs text-[#8C2D2D]" role="alert">{errors.city}</p>
@@ -339,14 +339,14 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label htmlFor="state" className="block text-xs font-medium text-[#222222]/80 mb-1.5">
+                <label htmlFor="state" className="block text-xs font-medium text-[#1B2420]/80 mb-1.5">
                   State *
                 </label>
                 <select
                   id="state"
                   value={address.state}
                   onChange={(e) => handleChange('state', e.target.value)}
-                  className="w-full bg-white/80 border border-[#222222]/20 px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#5B2A45] focus:outline-none"
+                  className="w-full bg-white/80 border border-[#1B2420]/20 px-3.5 py-2.5 text-sm text-[#1B2420] focus:border-[#1E4A3E] focus:outline-none"
                 >
                   <option value="">Select state</option>
                   {INDIAN_STATES.map((st) => (
@@ -361,7 +361,7 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label htmlFor="pinCode" className="block text-xs font-medium text-[#222222]/80 mb-1.5">
+                <label htmlFor="pinCode" className="block text-xs font-medium text-[#1B2420]/80 mb-1.5">
                   PIN Code *
                 </label>
                 <input
@@ -373,7 +373,7 @@ export default function CheckoutPage() {
                   value={address.pinCode}
                   onChange={(e) => handleChange('pinCode', e.target.value.replace(/\D/g, ''))}
                   placeholder="560038"
-                  className="w-full bg-white/80 border border-[#222222]/20 px-3.5 py-2.5 text-sm text-[#222222] tabular-nums focus:border-[#5B2A45] focus:outline-none"
+                  className="w-full bg-white/80 border border-[#1B2420]/20 px-3.5 py-2.5 text-sm text-[#1B2420] tabular-nums focus:border-[#1E4A3E] focus:outline-none"
                 />
                 {errors.pinCode && (
                   <p className="mt-1 text-xs text-[#8C2D2D]" role="alert">{errors.pinCode}</p>
@@ -383,9 +383,9 @@ export default function CheckoutPage() {
           </section>
 
           {/* 2. Delivery Slot */}
-          <section className="pt-8 border-t border-[#222222]/10 space-y-4">
-            <h2 className="font-serif text-2xl text-[#222222] flex items-center gap-2.5">
-              <Truck className="w-5 h-5 text-[#B8975A] stroke-[1.6]" aria-hidden="true" />
+          <section className="pt-8 border-t border-[#1B2420]/10 space-y-4">
+            <h2 className="font-serif text-2xl text-[#1B2420] flex items-center gap-2.5">
+              <Truck className="w-5 h-5 text-[#A88255] stroke-[1.6]" aria-hidden="true" />
               <span>2. Preferred Delivery Slot</span>
             </h2>
 
@@ -400,13 +400,13 @@ export default function CheckoutPage() {
                     aria-pressed={active}
                     className={`p-4 border text-left transition-colors cursor-pointer ${
                       active
-                        ? 'border-[#5B2A45] bg-[#5B2A45]/5'
-                        : 'border-[#222222]/20 bg-white/60 hover:border-[#5B2A45]/60'
+                        ? 'border-[#1E4A3E] bg-[#1E4A3E]/5'
+                        : 'border-[#1B2420]/20 bg-white/60 hover:border-[#1E4A3E]/60'
                     }`}
                   >
-                    <p className="text-sm font-medium text-[#222222]">{slot.label}</p>
-                    <p className="text-xs text-[#5B2A45] mt-1 tabular-nums">{slot.time}</p>
-                    <p className="text-[11px] text-[#222222]/60 mt-1">{slot.note}</p>
+                    <p className="text-sm font-medium text-[#1B2420]">{slot.label}</p>
+                    <p className="text-xs text-[#1E4A3E] mt-1 tabular-nums">{slot.time}</p>
+                    <p className="text-[11px] text-[#1B2420]/60 mt-1">{slot.note}</p>
                   </button>
                 );
               })}
@@ -414,26 +414,26 @@ export default function CheckoutPage() {
           </section>
 
           {/* 3. Payment Method (COD only) */}
-          <section className="pt-8 border-t border-[#222222]/10 space-y-4">
-            <h2 className="font-serif text-2xl text-[#222222] flex items-center gap-2.5">
-              <Wallet className="w-5 h-5 text-[#B8975A] stroke-[1.6]" aria-hidden="true" />
+          <section className="pt-8 border-t border-[#1B2420]/10 space-y-4">
+            <h2 className="font-serif text-2xl text-[#1B2420] flex items-center gap-2.5">
+              <Wallet className="w-5 h-5 text-[#A88255] stroke-[1.6]" aria-hidden="true" />
               <span>3. Payment Method</span>
             </h2>
 
-            <div className="p-5 border border-[#5B2A45] bg-[#5B2A45]/5 flex items-start gap-3.5">
+            <div className="p-5 border border-[#1E4A3E] bg-[#1E4A3E]/5 flex items-start gap-3.5">
               <input
                 type="radio"
                 id="cod-method"
                 name="paymentMethod"
                 checked
                 readOnly
-                className="mt-1 accent-[#5B2A45]"
+                className="mt-1 accent-[#1E4A3E]"
               />
               <label htmlFor="cod-method" className="text-sm">
-                <span className="font-medium text-[#222222] block">
+                <span className="font-medium text-[#1B2420] block">
                   Cash on Delivery (Demo)
                 </span>
-                <span className="text-xs text-[#222222]/70 block mt-1 leading-relaxed">
+                <span className="text-xs text-[#1B2420]/70 block mt-1 leading-relaxed">
                   Simulated payment on delivery with zero extra fee. No credit card, debit card, or
                   UPI information is collected on this demo website.
                 </span>
@@ -443,16 +443,16 @@ export default function CheckoutPage() {
         </div>
 
         {/* Right Order Summary */}
-        <aside className="lg:col-span-5 bg-[#F2ECE1]/75 border border-[#222222]/10 p-6 sm:p-7 space-y-6 lg:sticky lg:top-24">
-          <h2 className="font-serif text-2xl text-[#222222]">Order Summary</h2>
+        <aside className="lg:col-span-5 bg-[#E8ECE6]/75 border border-[#1B2420]/10 p-6 sm:p-7 space-y-6 lg:sticky lg:top-24">
+          <h2 className="font-serif text-2xl text-[#1B2420]">Order Summary</h2>
 
-          <ul className="divide-y divide-[#222222]/10 max-h-80 overflow-y-auto pr-1">
+          <ul className="divide-y divide-[#1B2420]/10 max-h-80 overflow-y-auto pr-1">
             {cart.map((item) => {
               const product = getProductById(item.productId);
               if (!product) return null;
               return (
                 <li key={`${item.productId}-${item.size}`} className="py-3.5 flex gap-3.5">
-                  <div className="w-16 aspect-[3/4] bg-[#FAF7F2] shrink-0 overflow-hidden">
+                  <div className="w-16 aspect-[3/4] bg-[#F5F7F4] shrink-0 overflow-hidden">
                     <DressImage
                       src={product.images[0].src}
                       alt={product.name}
@@ -461,14 +461,14 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-serif text-sm text-[#222222] leading-snug">
+                    <p className="font-serif text-sm text-[#1B2420] leading-snug">
                       {product.name}
                     </p>
-                    <p className="text-xs text-[#222222]/60 mt-0.5">
+                    <p className="text-xs text-[#1B2420]/60 mt-0.5">
                       Size {item.size} · Qty {item.quantity}
                     </p>
                   </div>
-                  <span className="text-sm font-medium text-[#222222] tabular-nums shrink-0">
+                  <span className="text-sm font-medium text-[#1B2420] tabular-nums shrink-0">
                     {formatINR(product.price * item.quantity)}
                   </span>
                 </li>
@@ -476,28 +476,28 @@ export default function CheckoutPage() {
             })}
           </ul>
 
-          <dl className="pt-4 border-t border-[#222222]/10 space-y-2.5 text-sm">
-            <div className="flex justify-between text-[#222222]/75">
+          <dl className="pt-4 border-t border-[#1B2420]/10 space-y-2.5 text-sm">
+            <div className="flex justify-between text-[#1B2420]/75">
               <dt>Subtotal</dt>
               <dd className="tabular-nums">{formatINR(subtotal)}</dd>
             </div>
             {discountAmount > 0 && (
-              <div className="flex justify-between text-[#5B2A45]">
+              <div className="flex justify-between text-[#1E4A3E]">
                 <dt>Coupon ({appliedCouponCode})</dt>
                 <dd className="tabular-nums">−{formatINR(discountAmount)}</dd>
               </div>
             )}
-            <div className="flex justify-between text-[#222222]/75">
+            <div className="flex justify-between text-[#1B2420]/75">
               <dt>Home Delivery</dt>
               <dd className="tabular-nums">
                 {shippingFee === 0 ? 'Complimentary' : formatINR(shippingFee)}
               </dd>
             </div>
-            <div className="flex justify-between text-[#222222]/75">
+            <div className="flex justify-between text-[#1B2420]/75">
               <dt>Cash on Delivery</dt>
               <dd className="tabular-nums">{codFee === 0 ? 'Free' : formatINR(codFee)}</dd>
             </div>
-            <div className="pt-3 border-t border-[#222222]/15 flex justify-between text-base font-medium text-[#222222]">
+            <div className="pt-3 border-t border-[#1B2420]/15 flex justify-between text-base font-medium text-[#1B2420]">
               <dt>Total Due on Delivery</dt>
               <dd className="tabular-nums">{formatINR(grandTotal)}</dd>
             </div>
@@ -505,12 +505,12 @@ export default function CheckoutPage() {
 
           <button
             type="submit"
-            className="w-full py-3.5 px-6 bg-[#5B2A45] text-[#FAF7F2] hover:bg-[#451F34] text-sm font-medium tracking-wide transition-colors cursor-pointer"
+            className="w-full py-3.5 px-6 bg-[#1E4A3E] text-[#F5F7F4] hover:bg-[#15362D] text-sm font-medium tracking-wide transition-colors cursor-pointer"
           >
             Place Demo Order ({formatINR(grandTotal)})
           </button>
 
-          <p className="text-[11px] text-[#222222]/55 text-center leading-relaxed">
+          <p className="text-[11px] text-[#1B2420]/55 text-center leading-relaxed">
             By placing this demo order you acknowledge that no real purchase or payment takes place.
           </p>
         </aside>
